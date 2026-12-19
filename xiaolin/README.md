@@ -1,18 +1,18 @@
 # 小林学习 Android
 
-一个面向手机阅读的 `xiaolincoding.com` 学习客户端。应用通过内置 WebView 实时呈现原站内容，先在设备本地保存学习记录，也可通过同步码在多台 Android 设备之间同步：
+一个面向手机阅读的 `xiaolincoding.com` 和 `xiaolinnote.com` 学习客户端。应用通过内置 WebView 实时呈现原站内容，先在设备本地保存学习记录，也可通过同步码在多台 Android 设备之间同步：
 
 - 最近阅读页面与滚动位置
 - 每页显式完成确认
 - 阅读页支持当前专题内的上一节、下一节及“完成并下一节”
 - 已完成列表和最近浏览记录
 - 按“系列 → 专题 → 章节/文章”浏览完整目录
-- 内置 3 个系列、16 个专题、307 篇文章索引
+- 内置 3 个系列、19 个专题、358 条目录索引
 - 支持“跟随系统 / 浅色模式 / 深色模式”，原生页面和阅读页使用一致外观
 
 ## 完整版与精简版
 
-- **完整版**：保留现有 307 篇原站目录和实时网页阅读，原有学习进度继续使用
+- **完整版**：1.6.0 新增图解 Codex、AI 编程面试题和 Python 面试题等 51 条目录索引，保留旧版全部文章链接。原有学习进度继续使用
   `xiaolin_learning_progress`；1.5.0 首次启动将旧记录原子转换为支持同步的格式，保留旧数据以便恢复，不重置进度。
 - **精简版**：内置 77 个高频面试重点和 28 张响应式流程/结构图，无网络时也可阅读；
   每个重点包含“30 秒回答、核心要点、面试官常追问、易错提醒”，并提供原文入口。
@@ -26,7 +26,9 @@
 `xiaolin_appearance_settings`；深色模式会同步适配原生目录、学习记录、弹窗、系统状态栏、
 完整版网页阅读和精简版离线速记页，不会影响两套学习进度。
 
-目录由官网当前侧边栏生成，包括图解系列、后端八股面试系列和 AI Agent 面试八股系列。阅读正文时需要联网，目录和学习进度保存在设备本地。
+目录由官网侧边栏和面试专题页生成，包括图解系列、后端八股面试系列和 AI Agent 面试八股系列。完整版阅读正文时需要联网，目录和学习进度保存在设备本地。
+
+1.6.1 修复了旧版 Android WebView 打开小林面试笔记时网站标志遮挡正文的问题。支持 CSS 自定义属性的浏览器沿用原站排版。
 
 ## 跨设备同步（1.5.0 起）
 
@@ -59,18 +61,22 @@
 xiaolin/gradlew -p xiaolin testDebugUnitTest lintDebug assembleDebug
 ```
 
-调试 APK 位于 `app/build/outputs/apk/debug/app-debug.apk`。
+调试 APK 位于 `xiaolin/app/build/outputs/apk/debug/app-debug.apk`。
 
-重新同步官网目录：
+发布时使用 `xiaolin/gradlew -p xiaolin testReleaseUnitTest lintRelease assembleRelease` 构建。
+使用 `apksigner` 为 Release APK 签名，校验证书的 SHA-256 指纹与上个版本一致后再替换 `xiaolin/dist/` 中的安装包。
+旧版使用本机 Android 调试证书，换一台机器自动生成的同名证书无法覆盖安装。
+
+在 `apps` 仓库根目录同步官网目录。需要 Python 3.8+、`requests` 和 `beautifulsoup4`。生成器会对照小林面试笔记的站点地图检查文章链接，遇到遗漏、重复或未归类的后端章节时会在写入前报错。
 
 ```bash
-python3 tools/build_catalog.py
+python3 xiaolin/tools/build_catalog.py
 ```
 
 重新校验并生成精简版目录：
 
 ```bash
-python3 tools/build_compact_catalog.py
+python3 xiaolin/tools/build_compact_catalog.py
 ```
 
 本站文章和图片版权归小林coding原作者所有；精简版为面试要点的原创整理与自绘图示，

@@ -72,8 +72,10 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -119,6 +121,7 @@ public final class MainActivity extends Activity {
     private StudyModeStore studyModeStore;
     private boolean darkMode;
     private boolean compactMode;
+    private final Map<Boolean, List<CatalogGroup>> catalogs = new HashMap<>();
     private List<CatalogGroup> catalogGroups;
     private CatalogNavigator catalogNavigator;
     private CatalogGroup selectedCatalogGroup;
@@ -215,8 +218,17 @@ public final class MainActivity extends Activity {
 
     private void loadCatalogForMode() {
         progressStore = new ProgressStore(this, compactMode);
-        catalogGroups = CatalogRepository.load(this, compactMode);
+        catalogGroups = catalogForMode(compactMode);
         catalogNavigator = new CatalogNavigator(catalogGroups);
+    }
+
+    private List<CatalogGroup> catalogForMode(boolean compact) {
+        List<CatalogGroup> groups = catalogs.get(compact);
+        if (groups == null) {
+            groups = CatalogRepository.load(this, compact);
+            catalogs.put(compact, groups);
+        }
+        return groups;
     }
 
     private void createShell() {
@@ -335,7 +347,8 @@ public final class MainActivity extends Activity {
 
     private View createHomeScreen() {
         LinearLayout page = pageWithToolbar("小林学习",
-                compactMode ? "精简版 · 77 个面试重点 · 离线速记" : "完整版 · 后端图解 · 面试八股 · AI Agent");
+                compactMode ? "精简版 · " + totalCatalogArticles(true) + " 个面试重点 · 离线速记"
+                        : "完整版 · 后端图解 · 面试八股 · AI Agent");
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         LinearLayout body = vertical();
@@ -405,8 +418,9 @@ public final class MainActivity extends Activity {
         card.addView(choices, matchWrapParams());
 
         TextView hint = text(compactMode
-                        ? "当前为精简版：77 个重点与 28 张关键图示，进度单独保存"
-                        : "当前为完整版：307 篇原站目录，保留原有阅读进度",
+                        ? "精简版含 " + totalCatalogArticles(true) + " 个重点和 "
+                                + totalCompactDiagrams() + " 张图示，进度单独保存"
+                        : "完整版可在线阅读 " + totalCatalogArticles(false) + " 篇文章，保留原有阅读进度",
                 12, COLOR_MUTED, Typeface.NORMAL);
         hint.setGravity(Gravity.CENTER);
         card.addView(hint, topMargin(dp(9)));
@@ -579,13 +593,16 @@ public final class MainActivity extends Activity {
     }
 
     private void showStudyModeChooser() {
+        String[] choices = {
+                "完整版 · " + totalCatalogArticles(false) + " 篇在线原文",
+                "精简版 · " + totalCatalogArticles(true) + " 个面试重点"
+        };
         new AlertDialog.Builder(this)
                 .setTitle("切换学习版本")
-                .setSingleChoiceItems(new String[]{"完整版 · 307 篇原文目录", "精简版 · 77 个面试重点"},
-                        compactMode ? 1 : 0, (dialog, which) -> {
-                            dialog.dismiss();
-                            switchStudyMode(which == 1);
-                        })
+                .setSingleChoiceItems(choices, compactMode ? 1 : 0, (dialog, which) -> {
+                    dialog.dismiss();
+                    switchStudyMode(which == 1);
+                })
                 .setNegativeButton("取消", null)
                 .show();
     }
@@ -661,7 +678,7 @@ public final class MainActivity extends Activity {
 
     private View createCatalogScreen() {
         LinearLayout page = pageWithToolbar(compactMode ? "重点目录" : "全部内容",
-                catalogGroups.size() + " 个系列 · " + totalCatalogArticles()
+                catalogGroups.size() + " 个系列 · " + totalCatalogArticles(compactMode)
                         + (compactMode ? " 个重点" : " 篇"));
         ScrollView scroll = new ScrollView(this);
         LinearLayout body = vertical();
@@ -1116,6 +1133,9 @@ public final class MainActivity extends Activity {
 
             @Override
             public void onPageFinished(WebView view, String url) {
+                if (view == webView && url != null && url.startsWith("https://xiaolinnote.com/")) {
+                    webView.adjustLegacyNoteLayout();
+                }
                 handlePageReady(url, view.getTitle(), true);
             }
 
@@ -1716,9 +1736,23 @@ public final class MainActivity extends Activity {
         return new SimpleDateFormat("MM月dd日 HH:mm", Locale.CHINA).format(new Date(timestamp));
     }
 
-    private int totalCatalogArticles() {
+    private int totalCatalogArticles(boolean compact) {
         int total = 0;
-        for (CatalogGroup group : catalogGroups) total += group.articleCount();
+        for (CatalogGroup group : catalogForMode(compact)) total += group.articleCount();
+        return total;
+    }
+
+    private int totalCompactDiagrams() {
+        int total = 0;
+        for (CatalogGroup group : catalogForMode(true)) {
+            for (CatalogBook book : group.getBooks()) {
+                for (CatalogSection section : book.getSections()) {
+                    for (CatalogArticle article : section.getArticles()) {
+                        if (!article.getDiagramNodes().isEmpty()) total++;
+                    }
+                }
+            }
+        }
         return total;
     }
 

@@ -6,6 +6,7 @@ import re
 from datetime import date
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
+from xml.etree import ElementTree
 
 import requests
 from bs4 import BeautifulSoup
@@ -96,6 +97,7 @@ def illustrated_books():
         ("图解 Redis", "数据结构、持久化、高可用与缓存", "https://www.xiaolincoding.com/redis/", "vue"),
         ("图解 Agent", "Agent、RAG 与工程方法论", "https://xiaolinnote.com/agent/", "vite"),
         ("图解 Claude Code", "使用技巧、源码解析与行业观察", "https://xiaolinnote.com/claudecode/", "vite"),
+        ("图解 Codex", "入门教程、工程实践与源码解析", "https://xiaolinnote.com/codex/", "vite"),
     ]
     result = []
     for title, description, url, kind in definitions:
@@ -106,18 +108,22 @@ def illustrated_books():
 
 def backend_books():
     interview_url = "https://www.xiaolincoding.com/interview/"
-    sections = vuepress_sections(interview_url)
+    sections = {section["title"]: section for section in vuepress_sections(interview_url)}
 
-    def choose(*indexes):
-        return [sections[index] for index in indexes]
+    # New languages can be inserted anywhere in the sidebar.
+    def choose(*titles):
+        return [sections.pop(title) for title in titles]
 
     result = [
         book("Java 后端面试题", "Java 核心、数据库、计算机基础与架构", interview_url,
-             choose(0, 3, 4, 5, 6, 8)),
-        book("Golang 面试题", "Golang 高频面试知识点", "https://www.xiaolincoding.com/interview/golang.html", choose(2)),
-        book("C++ 面试题", "C++ 高频面试知识点", "https://www.xiaolincoding.com/interview/cpp.html", choose(1)),
-        book("测试开发面试题", "业务测试、自动化与性能测试", "https://www.xiaolincoding.com/interview/test_dev.html", choose(7)),
+             choose("Java面试篇", "数据库面试篇", "计算机基础面试篇", "架构设计面试篇", "工具命令面试篇", "后端进阶面试篇")),
+        book("Golang 面试题", "Golang 高频面试知识点", interview_url + "golang.html", choose("Golang面试篇")),
+        book("C++ 面试题", "C++ 高频面试知识点", interview_url + "cpp.html", choose("C++面试篇")),
+        book("Python 面试题", "Python 高频面试知识点", interview_url + "python.html", choose("Python面试篇")),
+        book("测试开发面试题", "业务测试、自动化与性能测试", interview_url + "test_dev.html", choose("测试开发面试篇")),
     ]
+    if sections:
+        raise RuntimeError("Unassigned interview sections: " + ", ".join(sections))
     backend_url = "https://www.xiaolincoding.com/backend_interview/"
     result.append(book("大厂后端面经", "互联网、手机、通信、新能源与银行面经", backend_url,
                        vuepress_sections(backend_url)))
@@ -134,6 +140,7 @@ def ai_books():
         "LLM 工具调用面试题": "Function Calling、MCP 与工具编排",
         "大模型工程面试题": "模型原理、推理、微调与工程实践",
         "LangChain 框架面试题": "组件、链、Agent 与工程设计",
+        "AI 编程面试题": "需求拆分、上下文管理、代码审查与测试",
     }
     result = []
     for heading in main.select("h2"):
@@ -147,7 +154,7 @@ def ai_books():
         while sibling is not None and sibling.name != "h2":
             for link in sibling.select("a[href]"):
                 target = absolute_url(url, link.get("href", ""))
-                if not urlparse(target).path.startswith("/ai/") or target in seen:
+                if not target.startswith(url) or not target.endswith(".html") or target in seen:
                     continue
                 seen.add(target)
                 entries.append(article(link.get_text(" ", strip=True), target))
@@ -164,7 +171,18 @@ def article_count(value):
     return sum(len(section["articles"]) for section in value["sections"])
 
 
-def validate(catalog):
+def note_article_urls():
+    response = SESSION.get("https://xiaolinnote.com/sitemap.xml", timeout=30)
+    response.raise_for_status()
+    root = ElementTree.fromstring(response.content)
+    # Skip directory pages, the about page and the donation link.
+    return {
+        loc.text for loc in root.findall("{*}url/{*}loc")
+        if loc.text.endswith(".html") and not urlparse(loc.text).path.startswith("/other/")
+    }
+
+
+def validate(catalog, expected_note_urls):
     expected_groups = ["图解系列", "后端八股面试系列", "AI Agent 面试八股系列"]
     actual_groups = [group["title"] for group in catalog["groups"]]
     if actual_groups != expected_groups:
@@ -183,6 +201,12 @@ def validate(catalog):
             )
     if len(all_urls) < 250:
         raise RuntimeError("Catalog unexpectedly small: " + str(len(all_urls)))
+    if len(set(all_urls)) != len(all_urls):
+        raise RuntimeError("Duplicate article URLs in catalog")
+    actual = {url for url in all_urls if urlparse(url).hostname == "xiaolinnote.com"}
+    if actual != expected_note_urls:
+        raise RuntimeError(f"Xiaolin Note sitemap mismatch: missing {sorted(expected_note_urls - actual)}, "
+                           f"extra {sorted(actual - expected_note_urls)}")
 
 
 def main():
@@ -201,12 +225,12 @@ def main():
             },
             {
                 "title": "AI Agent 面试八股系列",
-                "description": "Agent、RAG、工具调用与大模型工程",
+                "description": "Agent、RAG、工具调用、大模型工程与 AI 编程",
                 "books": ai_books(),
             },
         ],
     }
-    validate(catalog)
+    validate(catalog, note_article_urls())
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

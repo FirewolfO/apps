@@ -28,6 +28,22 @@ public final class StudyWebView extends WebView {
         scrollListener = listener;
     }
 
+    public void adjustLegacyNoteLayout() {
+        // Without CSS variables the fixed navbar logo renders at its full image size.
+        evaluateJavascript("(function(){"
+                + "if(location.hostname!=='xiaolinnote.com'||!document.head"
+                + "||document.getElementById('xiaolin-legacy-layout')"
+                + "||(window.CSS&&CSS.supports&&CSS.supports('--test','1')))return;"
+                + "var style=document.createElement('style');"
+                + "style.id='xiaolin-legacy-layout';"
+                + "style.textContent='header.vp-navbar{position:static!important;overflow:hidden}"
+                + ".vp-nav-logo{height:32px!important;width:auto}"
+                + "main.vp-page{padding:0 14px;box-sizing:border-box;word-wrap:break-word}"
+                + "main.vp-page img{max-width:100%;height:auto}';"
+                + "document.head.appendChild(style);"
+                + "})();", null);
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     private void configure() {
         WebSettings settings = getSettings();

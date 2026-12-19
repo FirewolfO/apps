@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-16",
+  "generatedAt": "2026-12-19",
   "groups": [
     {
       "title": "图解系列",
@@ -756,6 +756,22 @@
                 {
                   "title": "superpowers vs grill-me：同一个需求实测，差距到底在哪？",
                   "url": "https://xiaolinnote.com/claudecode/playbook/superpowers_vs_grillme.html"
+                },
+                {
+                  "title": "ELI5 Skill 使用指南：让 Claude Code 把复杂知识画给你看",
+                  "url": "https://xiaolinnote.com/claudecode/playbook/eli5_skill.html"
+                },
+                {
+                  "title": "Claude Opus 5.5 使用指南：怎样让 Claude 更好地完成任务？",
+                  "url": "https://xiaolinnote.com/claudecode/playbook/opus55_handbook.html"
+                },
+                {
+                  "title": "AI 原生研发流程图解：从需求到上线，Claude Code 怎么参与六个阶段？",
+                  "url": "https://xiaolinnote.com/claudecode/playbook/anthropic_ai_native_sdlc.html"
+                },
+                {
+                  "title": "Claude Code 老项目改造指南：怎样让 AI 稳妥地升级旧系统？",
+                  "url": "https://xiaolinnote.com/claudecode/playbook/claude_code_modernization.html"
                 }
               ]
             },
@@ -798,6 +814,10 @@
                 {
                   "title": "Claude Fable 5 系统提示词详解：1600 行泄漏 prompt 里的工程干货",
                   "url": "https://xiaolinnote.com/claudecode/prompt/fable5_prompt_leak_cl4.html"
+                },
+                {
+                  "title": "Claude Opus 5 系统提示词详解：如何设计更可靠的 Agent？",
+                  "url": "https://xiaolinnote.com/claudecode/prompt/opus5_prompt_leak.html"
                 }
               ]
             },
@@ -811,6 +831,52 @@
                 {
                   "title": "Claude 5 上下文工程：为什么提示词越写越少？",
                   "url": "https://xiaolinnote.com/claudecode/insights/claude5_context_engineering.html"
+                },
+                {
+                  "title": "Claude 文字水印原理图解：看不见的水印是怎么工作的？",
+                  "url": "https://xiaolinnote.com/claudecode/insights/claude-text-watermark.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "图解 Codex",
+          "description": "入门教程、工程实践与源码解析",
+          "homeUrl": "https://xiaolinnote.com/codex/",
+          "sections": [
+            {
+              "title": "Codex 基础入门",
+              "articles": [
+                {
+                  "title": "OpenAI Codex 入门教程：桌面版下载、安装、登录与常用功能详解",
+                  "url": "https://xiaolinnote.com/codex/basics/codex-beginner-guide.html"
+                },
+                {
+                  "title": "Codex 工程化指南：AGENTS.md、Skills、Subagents、MCP、Hooks 一篇讲透",
+                  "url": "https://xiaolinnote.com/codex/basics/codex_engineering.html"
+                }
+              ]
+            },
+            {
+              "title": "Codex 实践技巧",
+              "articles": [
+                {
+                  "title": "GPT-6 使用指南：怎样让 Codex 更好地完成任务？",
+                  "url": "https://xiaolinnote.com/codex/playbook/openai_gpt6_usage_guide.html"
+                }
+              ]
+            },
+            {
+              "title": "Codex 源码解析",
+              "articles": [
+                {
+                  "title": "Codex Harness 架构图解：一句需求，为什么能让 Agent 自己干活？",
+                  "url": "https://xiaolinnote.com/codex/source/codex_harness.html"
+                },
+                {
+                  "title": "Codex 记忆机制图解：Agent 的记忆系统是怎么设计的？",
+                  "url": "https://xiaolinnote.com/codex/source/codex-memory-mechanism.html"
                 }
               ]
             }
@@ -954,6 +1020,22 @@
                 {
                   "title": "C++面试题",
                   "url": "https://www.xiaolincoding.com/interview/cpp.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Python 面试题",
+          "description": "Python 高频面试知识点",
+          "homeUrl": "https://www.xiaolincoding.com/interview/python.html",
+          "sections": [
+            {
+              "title": "Python面试篇",
+              "articles": [
+                {
+                  "title": "Python面试题",
+                  "url": "https://www.xiaolincoding.com/interview/python.html"
                 }
               ]
             }
@@ -1241,7 +1323,7 @@
     },
     {
       "title": "AI Agent 面试八股系列",
-      "description": "Agent、RAG、工具调用与大模型工程",
+      "description": "Agent、RAG、工具调用、大模型工程与 AI 编程",
       "books": [
         {
           "title": "Agent 面试题",
@@ -1318,6 +1400,62 @@
                 {
                   "title": "16. 如何设计多 Agent 的协作与动态切换机制？",
                   "url": "https://xiaolinnote.com/ai/agent/16_collab.html"
+                },
+                {
+                  "title": "17. Agent 的上下文工程怎么设计？",
+                  "url": "https://xiaolinnote.com/ai/agent/17_context_engineering.html"
+                },
+                {
+                  "title": "18. Agent 的多轮对话状态如何管理？如何防止跑偏并支持中断恢复？",
+                  "url": "https://xiaolinnote.com/ai/agent/18_session_state.html"
+                },
+                {
+                  "title": "19. 如何评估一个 Agent 的效果？评测集和指标怎么设计？",
+                  "url": "https://xiaolinnote.com/ai/agent/19_evaluation.html"
+                },
+                {
+                  "title": "20. Agent 为什么会出现路径震荡、重复调用和死循环？怎么检测和治理？",
+                  "url": "https://xiaolinnote.com/ai/agent/20_loop_stability.html"
+                },
+                {
+                  "title": "21. 线上 Agent 延迟明显升高时，如何通过 Trace 定位和优化？",
+                  "url": "https://xiaolinnote.com/ai/agent/21_agent_latency_trace.html"
+                },
+                {
+                  "title": "22. Multi-Agent 系统如何处理子 Agent 超时、失联和并发修改冲突？",
+                  "url": "https://xiaolinnote.com/ai/agent/22_multi_agent_resilience.html"
+                },
+                {
+                  "title": "23. Agent 的「任务幻觉」是什么？如何避免没有执行工具却声称任务已经完成？",
+                  "url": "https://xiaolinnote.com/ai/agent/23_task_hallucination.html"
+                },
+                {
+                  "title": "24. 大模型或 Agent 连接数据库时，如何防止越权、敏感数据泄漏和查询幻觉？",
+                  "url": "https://xiaolinnote.com/ai/agent/24_database_security.html"
+                },
+                {
+                  "title": "25. Agent Harness 是什么？",
+                  "url": "https://xiaolinnote.com/ai/agent/25_harness.html"
+                },
+                {
+                  "title": "26. 如何设计一个完整的 Agent Harness？",
+                  "url": "https://xiaolinnote.com/ai/agent/26_harness_design.html"
+                },
+                {
+                  "title": "27. Agent 的自进化机制如何实现？",
+                  "url": "https://xiaolinnote.com/ai/agent/27_self_evolution.html"
+                },
+                {
+                  "title": "28. Agent 应该在什么情况下请求人工确认？",
+                  "url": "https://xiaolinnote.com/ai/agent/28_human_confirmation.html"
+                },
+                {
+                  "title": "29. Agent 的上下文压缩阈值应该如何确定？",
+                  "url": "https://xiaolinnote.com/ai/agent/29_context_compression_threshold.html"
+                },
+                {
+                  "title": "30. 相同输入为什么会得到不同的 Agent 执行结果？",
+                  "url": "https://xiaolinnote.com/ai/agent/30_execution_variance.html"
                 }
               ]
             }
@@ -1414,6 +1552,18 @@
                 {
                   "title": "20. 在实际落地中，你觉得 RAG 最难的地方是哪里？",
                   "url": "https://xiaolinnote.com/ai/rag/20_hardest_parts.html"
+                },
+                {
+                  "title": "21. 不同来源的文档发生知识冲突时，RAG 应该信谁？",
+                  "url": "https://xiaolinnote.com/ai/rag/21_knowledge_conflict.html"
+                },
+                {
+                  "title": "22. 上下文窗口很大时为什么还需要 RAG？",
+                  "url": "https://xiaolinnote.com/ai/rag/22_rag_long_context.html"
+                },
+                {
+                  "title": "23. RAG 与 Agent 自主文件检索应该如何选型？",
+                  "url": "https://xiaolinnote.com/ai/rag/23_rag_vs_file_search.html"
                 }
               ]
             }
@@ -1494,6 +1644,30 @@
                 {
                   "title": "16. 有没有用过大模型的网关框架？网关层解决了什么问题？",
                   "url": "https://xiaolinnote.com/ai/tools/16_llm_gateway.html"
+                },
+                {
+                  "title": "17. 工具很多时，Agent 如何做 Tool Routing，减少 Token 并避免选错工具？",
+                  "url": "https://xiaolinnote.com/ai/tools/17_tool_routing.html"
+                },
+                {
+                  "title": "18. 工具调用格式非法、参数错误、超时或失败时，Agent 如何容错？",
+                  "url": "https://xiaolinnote.com/ai/tools/18_tool_reliability.html"
+                },
+                {
+                  "title": "19. 为什么要把 Agent 的工具执行流程封装成 CLI？",
+                  "url": "https://xiaolinnote.com/ai/tools/19_cli_packaging.html"
+                },
+                {
+                  "title": "20. Agent 接入工具时应该如何选择 CLI 或 MCP？",
+                  "url": "https://xiaolinnote.com/ai/tools/20_cli_vs_mcp.html"
+                },
+                {
+                  "title": "21. Agent 的代码执行沙箱应该如何设计？",
+                  "url": "https://xiaolinnote.com/ai/tools/21_execution_sandbox.html"
+                },
+                {
+                  "title": "22. Agent 的 Skill 加载机制是如何实现的？",
+                  "url": "https://xiaolinnote.com/ai/tools/22_skill_loading.html"
                 }
               ]
             }
@@ -1598,6 +1772,10 @@
                 {
                   "title": "22. 对比使用过哪些主流大模型？你们项目中最终选用了哪个模型？为什么？",
                   "url": "https://xiaolinnote.com/ai/llm/model_selection.html"
+                },
+                {
+                  "title": "23. 为什么长上下文会出现 Lost in the Middle？上下文窗口越大越好吗？",
+                  "url": "https://xiaolinnote.com/ai/llm/23_long_context_lost_middle.html"
                 }
               ]
             }
@@ -1662,6 +1840,78 @@
                 {
                   "title": "12. Deep Research 的实现逻辑和适用场景是什么？",
                   "url": "https://xiaolinnote.com/ai/langchain/deep_research.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "AI 编程面试题",
+          "description": "需求拆分、上下文管理、代码审查与测试",
+          "homeUrl": "https://xiaolinnote.com/ai/coding/coding_info.html",
+          "sections": [
+            {
+              "title": "全部问答",
+              "articles": [
+                {
+                  "title": "AI 编程面试专题首页",
+                  "url": "https://xiaolinnote.com/ai/coding/coding_info.html"
+                },
+                {
+                  "title": "1. AI 编程有哪些常见方式？代码补全、对话生成和 Agent 编程有什么区别？",
+                  "url": "https://xiaolinnote.com/ai/coding/ai_programming_modes.html"
+                },
+                {
+                  "title": "2. 如何向 AI 描述开发需求、约束条件和验收标准？",
+                  "url": "https://xiaolinnote.com/ai/coding/task_specification.html"
+                },
+                {
+                  "title": "3. 使用 AI 编程时，应该提供哪些代码上下文？",
+                  "url": "https://xiaolinnote.com/ai/coding/code_context.html"
+                },
+                {
+                  "title": "4. Coding Agent 如何在大型代码仓库中定位相关代码？",
+                  "url": "https://xiaolinnote.com/ai/coding/code_localization.html"
+                },
+                {
+                  "title": "5. Vibe Coding 和 Spec 驱动开发有什么区别？分别适合什么场景？",
+                  "url": "https://xiaolinnote.com/ai/coding/vibe_coding_vs_spec_driven.html"
+                },
+                {
+                  "title": "6. 复杂开发需求如何拆分，才能让 AI 更可靠地完成？",
+                  "url": "https://xiaolinnote.com/ai/coding/task_decomposition.html"
+                },
+                {
+                  "title": "7. 如何保证 AI 生成代码的质量？",
+                  "url": "https://xiaolinnote.com/ai/coding/generated_code_quality.html"
+                },
+                {
+                  "title": "8. 如何审查 AI 生成的代码，发现看起来合理但实际错误的实现？",
+                  "url": "https://xiaolinnote.com/ai/coding/ai_code_review.html"
+                },
+                {
+                  "title": "9. 如何利用报错、日志和测试结果，让 AI 排查并修复问题？",
+                  "url": "https://xiaolinnote.com/ai/coding/ai_debugging.html"
+                },
+                {
+                  "title": "10. 如何保证 AI 生成的测试用例覆盖关键业务场景？",
+                  "url": "https://xiaolinnote.com/ai/coding/generated_test_coverage.html"
+                },
+                {
+                  "title": "11. AI 编程的上下文越来越长时，如何保留关键信息？",
+                  "url": "https://xiaolinnote.com/ai/coding/context_management.html"
+                },
+                {
+                  "title": "12. Coding Agent 如何避免被过期的代码描述误导？",
+                  "url": "https://xiaolinnote.com/ai/coding/stale_code_description.html"
+                },
+                {
+                  "title": "13. 跨会话继续开发时，如何让 AI 接续需求、代码状态和任务进度？",
+                  "url": "https://xiaolinnote.com/ai/coding/session_handoff.html"
+                },
+                {
+                  "title": "14. AI 修改文件、执行命令和读取外部内容时，应该如何控制权限与风险？",
+                  "url": "https://xiaolinnote.com/ai/coding/permission_boundaries.html"
                 }
               ]
             }

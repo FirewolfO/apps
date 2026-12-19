@@ -10,8 +10,8 @@ android {
         applicationId 'com.firewolf.xiaolinstudy'
         minSdk 23
         targetSdk 35
-        versionCode 7
-        versionName '1.5.0'
+        versionCode 9
+        versionName '1.6.1'
         buildConfigField 'String', 'APP_CENTER_URL', '"https://apps.lxvb.top"'
 
         testInstrumentationRunner 'android.test.InstrumentationTestRunner'
